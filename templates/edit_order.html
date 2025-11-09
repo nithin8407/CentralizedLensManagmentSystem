@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Order</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <h2>Edit Order #{{ order.OrderID }}</h2>
+
+  <form method="post" action="/orders/edit/{{ order.OrderID }}">
+    <label>Prescription:</label>
+    <select name="prescription" required>
+      {% for p in prescriptions %}
+      <option value="{{ p.PrescriptionID }}" {% if p.PrescriptionID == order.PrescriptionID %}selected{% endif %}>
+        Prescription {{ p.PrescriptionID }}
+      </option>
+      {% endfor %}
+    </select><br><br>
+
+    <label>Shop:</label>
+    <select name="shop" required>
+      {% for s in shops %}
+      <option value="{{ s.ShopID }}" {% if s.ShopID == order.ShopID %}selected{% endif %}>
+        {{ s.ShopName }}
+      </option>
+      {% endfor %}
+    </select><br><br>
+
+    <label>Lens:</label>
+    <select name="lens" required>
+      {% for l in lenses %}
+      <option value="{{ l.LensID }}" {% if l.LensID == order.LensID %}selected{% endif %}>
+        {{ l.LensType }}
+      </option>
+      {% endfor %}
+    </select><br><br>
+
+    <label>Order Date:</label>
+    <input type="date" name="order_date" value="{{ order.OrderDate }}" required><br><br>
+
+    <label>Delivery Date:</label>
+    <input type="date" name="delivery_date" value="{{ order.DeliveryDate }}" required><br><br>
+
+    <label>Status:</label>
+    <input type="text" name="status" value="{{ order.Status }}" required><br><br>
+
+    <button type="submit" class="btn">Update Order</button>
+  </form>
+
+  <a href="/orders" class="back-link">Back</a>
+</div>
+</body>
+</html>

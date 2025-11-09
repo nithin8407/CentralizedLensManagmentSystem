@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit Prescription</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h2>Edit Prescription</h2>
+<form method="post" action="/prescriptions/edit/{{ prescription.PrescriptionID }}">
+    <label>Patient:</label>
+    <select name="patient" required>
+        {% for p in patients %}
+        <option value="{{ p.PatientID }}" {% if p.PatientID == prescription.PatientID %}selected{% endif %}>{{ p.Name }}</option>
+        {% endfor %}
+    </select><br><br>
+    <label>Spherical Left:</label> <input type="number" step="0.25" name="sph_l" value="{{ prescription.Spherical_Left }}"><br><br>
+    <label>Spherical Right:</label> <input type="number" step="0.25" name="sph_r" value="{{ prescription.Spherical_Right }}"><br><br>
+    <label>Cylindrical Left:</label> <input type="number" step="0.25" name="cyl_l" value="{{ prescription.Cylindrical_Left }}"><br><br>
+    <label>Cylindrical Right:</label> <input type="number" step="0.25" name="cyl_r" value="{{ prescription.Cylindrical_Right }}"><br><br>
+    <label>Addition:</label> <input type="number" step="0.25" name="addition" value="{{ prescription.Addition }}"><br><br>
+    <label>Date:</label> <input type="date" name="pdate" value="{{ prescription.PrescriptionDate }}"><br><br>
+    <label>Axis Left:</label> <input type="number" name="axis_l" value="{{ prescription.AxisLeft }}"><br><br>
+    <label>Axis Right:</label> <input type="number" name="axis_r" value="{{ prescription.AxisRight }}"><br><br>
+    <label>Notes:</label> <input type="text" name="notes" value="{{ prescription.OtherNotes }}"><br><br>
+    <button type="submit">Save</button>
+</form>
+<a href="/prescriptions">Back</a>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Patient Report</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h2>Patient Order Summary (Patient ID: {{ pid }})</h2>
+<table border="1">
+<tr>
+    <th>Order ID</th><th>Shop</th><th>Lens</th><th>Order Date</th>
+    <th>Delivery Date</th><th>Status</th><th>Spherical L</th><th>Spherical R</th>
+</tr>
+{% for r in data %}
+<tr>
+    <td>{{ r.OrderID }}</td>
+    <td>{{ r.ShopName }}</td>
+    <td>{{ r.LensType }}</td>
+    <td>{{ r.OrderDate }}</td>
+    <td>{{ r.DeliveryDate }}</td>
+    <td>{{ r.OrderStatus }}</td>
+    <td>{{ r.Spherical_Left }}</td>
+    <td>{{ r.Spherical_Right }}</td>
+</tr>
+{% endfor %}
+</table>
+<a href="/reports">Back to Reports</a>
+</body>
+</html>

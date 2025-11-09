@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Top 3 Most Active Shops</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+  <h2>Top 3 Most Active Shops (Nested Query + Aggregates)</h2>
+  <p><i>These are the shops whose total orders exceed the average order count.</i></p>
+
+  <table border="1">
+    <tr>
+      <th>Shop Name</th>
+      <th>City</th>
+      <th>State</th>
+      <th>Total Orders</th>
+    </tr>
+    {% for s in topshops %}
+    <tr>
+      <td>{{ s.ShopName }}</td>
+      <td>{{ s.City }}</td>
+      <td>{{ s.State }}</td>
+      <td>{{ s.TotalOrders }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <br>
+  <a href="/reports">Back to Reports</a><br>
+  <a href="/">Home</a>
+</body>
+</html>

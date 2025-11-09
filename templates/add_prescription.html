@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Prescription</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h2>Add Prescription</h2>
+<form method="post" action="/prescriptions/add">
+    <label>Patient:</label>
+    <select name="patient" required>
+        {% for p in patients %}
+        <option value="{{ p.PatientID }}">{{ p.Name }}</option>
+        {% endfor %}
+    </select><br><br>
+    <label>Spherical Left:</label> <input type="number" step="0.25" name="sph_l"><br><br>
+    <label>Spherical Right:</label> <input type="number" step="0.25" name="sph_r"><br><br>
+    <label>Cylindrical Left:</label> <input type="number" step="0.25" name="cyl_l"><br><br>
+    <label>Cylindrical Right:</label> <input type="number" step="0.25" name="cyl_r"><br><br>
+    <label>Addition:</label> <input type="number" step="0.25" name="addition"><br><br>
+    <label>Date:</label> <input type="date" name="pdate" required><br><br>
+    <label>Axis Left:</label> <input type="number" name="axis_l"><br><br>
+    <label>Axis Right:</label> <input type="number" name="axis_r"><br><br>
+    <label>Notes:</label> <input type="text" name="notes"><br><br>
+    <button type="submit">Add Prescription</button>
+</form>
+<a href="/prescriptions">Back</a>
+</body>
+</html>

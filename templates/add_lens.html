@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Lens</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h2>Add New Lens</h2>
+<form method="post" action="/lenses/add">
+  <label>Lens Type:</label><input name="lenstype" required><br><br>
+  <label>Material:</label><input name="material" required><br><br>
+  <label>Colour:</label><input name="colour"><br><br>
+  <label>Coating:</label><input name="coating"><br><br>
+  <label>Other Specs:</label><input name="otherspec"><br><br>
+  <button type="submit">Add Lens</button>
+</form>
+<a href="/lenses">Back</a>
+</body>
+</html>

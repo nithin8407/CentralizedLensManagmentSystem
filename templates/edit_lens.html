@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit Lens</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h2>Edit Lens</h2>
+
+<form method="post" action="/lenses/edit/{{ lens.LensID }}">
+  <label>Lens Type:</label>
+  <input type="text" name="LensType" value="{{ lens.LensType }}" required><br><br>
+
+  <label>Material:</label>
+  <input type="text" name="Material" value="{{ lens.Material }}" required><br><br>
+
+  <label>Colour:</label>
+  <input type="text" name="Colour" value="{{ lens.Colour }}"><br><br>
+
+  <label>Coating:</label>
+  <input type="text" name="Coating" value="{{ lens.Coating }}"><br><br>
+
+  <label>Other Specs:</label>
+  <input type="text" name="OtherSpec" value="{{ lens.OtherSpec }}"><br><br>
+
+  <button type="submit">Save Changes</button>
+</form>
+
+<a href="/lenses">Back</a>
+</body>
+</html>

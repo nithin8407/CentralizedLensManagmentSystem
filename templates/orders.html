@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Orders</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <h2>Orders</h2>
+
+  <!-- 🔹 ADD BUTTON -->
+  <a href="/orders/add" class="btn">➕ Add New Order</a><br><br>
+
+  <table border="1">
+    <tr>
+      <th>Order ID</th>
+      <th>Patient</th>
+      <th>Shop</th>
+      <th>Lens Type</th>
+      <th>Status</th>
+      <th>Order Date</th>
+      <th>Delivery Date</th>
+      <th>Actions</th> <!-- ✅ Added header for the Edit button -->
+    </tr>
+
+    {% for o in orders %}
+    <tr>
+      <td>{{ o.OrderID }}</td>
+      <td>{{ o.PatientName }}</td>
+      <td>{{ o.ShopName }}</td>
+      <td>{{ o.LensType }}</td>
+      <td>{{ o.Status }}</td>
+      <td>{{ o.OrderDate }}</td>
+      <td>{{ o.DeliveryDate }}</td>
+      <td>
+        <a href="/orders/edit/{{ o.OrderID }}" class="btn-small">Edit</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="/" class="back-link">Back</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head><title>Patients</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<h2>Patients <a href="/patients/add">Add</a></h2>
+<table border="1">
+<tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Contact</th><th>Action</th></tr>
+{% for p in patients %}
+<tr>
+  <td>{{ p.PatientID }}</td><td>{{ p.Name }}</td><td>{{ p.Age }}</td><td>{{ p.Gender }}</td><td>{{ p.ContactNo }}</td>
+  <td><a href="/patients/edit/{{ p.PatientID }}">Edit</a> | <a href="/patients/delete/{{ p.PatientID }}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+<a href="/">Back</a>
+</body></html>

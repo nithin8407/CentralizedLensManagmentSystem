@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lenses</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h2>Lens Management</h2>
+
+<a href="/lenses/add">Add New Lens</a><br><br>
+
+<table border="1">
+<tr>
+  <th>ID</th><th>Type</th><th>Material</th><th>Colour</th>
+  <th>Coating</th><th>Other Specs</th><th>Actions</th>
+</tr>
+{% for l in lenses %}
+<tr>
+  <td>{{ l.LensID }}</td>
+  <td>{{ l.LensType }}</td>
+  <td>{{ l.Material }}</td>
+  <td>{{ l.Colour }}</td>
+  <td>{{ l.Coating }}</td>
+  <td>{{ l.OtherSpec }}</td>
+  <td>
+    <a href="/lenses/edit/{{ l.LensID }}">Edit</a> |
+    <a href="/lenses/delete/{{ l.LensID }}" onclick="return confirm('Delete this lens?')">Delete</a>
+  </td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/">Back to Home</a>
+</body>
+</html>

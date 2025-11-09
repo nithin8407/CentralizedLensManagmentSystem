@@ -1,0 +1,149 @@
+/* ---------- GLOBAL STYLING ---------- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #2a5d84;
+  margin-top: 30px;
+}
+
+a {
+  text-decoration: none;
+  color: #2a5d84;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #0c3a5f;
+  text-decoration: underline;
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+  width: 80%;
+  margin: 30px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ---------- TABLES ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+th {
+  background-color: #2a5d84;
+  color: white;
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+tr:hover {
+  background-color: #e6f2ff;
+}
+
+/* ---------- BUTTONS ---------- */
+button, .btn {
+  background-color: #2a5d84;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+button:hover, .btn:hover {
+  background-color: #1e4765;
+}
+
+/* ---------- LINKS IN TABLE ---------- */
+td a {
+  color: #1d5ca2;
+  font-weight: 500;
+}
+
+td a:hover {
+  color: #0b3366;
+}
+
+/* ---------- FORM STYLES ---------- */
+form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+label {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+input, select {
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #2a5d84;
+}
+
+/* ---------- BACK LINK ---------- */
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  background-color: #e0e0e0;
+  padding: 8px 14px;
+  border-radius: 5px;
+  color: #333;
+}
+
+.back-link:hover {
+  background-color: #d6d6d6;
+}
+
+/* ---------- HEADER NAVBAR ---------- */
+.navbar {
+  background-color: #2a5d84;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.navbar a {
+  color: white;
+  margin: 0 15px;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  color: #bcdfff;
+}

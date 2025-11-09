@@ -1,0 +1,15 @@
+<!doctype html><html><head><title>Prescriptions</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<h2>Prescriptions <a href="/prescriptions/add">Add</a></h2>
+<table border="1">
+<tr><th>ID</th><th>Patient</th><th>SphL</th><th>SphR</th><th>CylL</th><th>CylR</th><th>Add</th><th>Date</th><th>Notes</th><th>Action</th></tr>
+{% for p in prescriptions %}
+<tr>
+<td>{{ p.PrescriptionID }}</td><td>{{ p.PatientName }}</td><td>{{ p.Spherical_Left }}</td><td>{{ p.Spherical_Right }}</td>
+<td>{{ p.Cylindrical_Left }}</td><td>{{ p.Cylindrical_Right }}</td><td>{{ p.Addition }}</td><td>{{ p.PrescriptionDate }}</td><td>{{ p.OtherNotes }}</td>
+<td><a href="/prescriptions/edit/{{ p.PrescriptionID }}">Edit</a> | <a href="/prescriptions/delete/{{ p.PrescriptionID }}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+<a href="/">Back</a></body></html>

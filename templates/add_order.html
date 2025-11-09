@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Order</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+  <h2>Add New Order</h2>
+
+  <form method="post" action="/orders/add">
+    <label>Prescription:</label>
+    <select name="prescription" required>
+      {% for p in prescriptions %}
+      <option value="{{ p.PrescriptionID }}">Prescription {{ p.PrescriptionID }} (Patient {{ p.PatientID }})</option>
+      {% endfor %}
+    </select>
+
+    <label>Shop:</label>
+    <select name="shop" required>
+      {% for s in shops %}
+      <option value="{{ s.ShopID }}">{{ s.ShopName }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Lens:</label>
+    <select name="lens" required>
+      {% for l in lenses %}
+      <option value="{{ l.LensID }}">{{ l.LensType }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Order Date:</label>
+    <input type="date" name="order_date" required>
+
+    <label>Delivery Date:</label>
+    <input type="date" name="delivery_date" required>
+
+    <label>Status:</label>
+    <input type="text" name="status" value="Processing" required>
+
+    <button type="submit">Add Order</button>
+  </form>
+
+  <a href="/orders" class="back-link">Back</a>
+</div>
+
+</body>
+</html>

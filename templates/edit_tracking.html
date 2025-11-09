@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit Tracking</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h2>Edit Tracking</h2>
+<form method="post" action="/tracking/edit/{{ tracking.TrackingID }}">
+    <label>Order ID:</label>
+    <select name="orderid" required>
+        {% for o in orders %}
+        <option value="{{ o.OrderID }}" {% if o.OrderID == tracking.OrderID %}selected{% endif %}>{{ o.OrderID }}</option>
+        {% endfor %}
+    </select><br><br>
+    <label>Updated Date:</label> <input type="date" name="updateddate" value="{{ tracking.UpdatedDate }}"><br><br>
+    <label>Status:</label> <input type="text" name="status" value="{{ tracking.Status }}"><br><br>
+    <label>Updated By:</label> <input type="text" name="updatedby" value="{{ tracking.UpdatedBy }}"><br><br>
+    <button type="submit">Save</button>
+</form>
+<a href="/tracking">Back</a>
+</body>
+</html>

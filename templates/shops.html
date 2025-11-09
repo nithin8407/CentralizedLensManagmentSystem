@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Shops</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h2>Shops <a href="/shops/add">Add</a></h2>
+
+<table border="1">
+<tr>
+  <th>ID</th>
+  <th>Name</th>
+  <th>Contact</th>
+  <th>City</th>
+  <th>Email</th>
+  <th>Actions</th>
+</tr>
+
+{% for s in shops %}
+<tr>
+  <td>{{ s.ShopID }}</td>
+  <td>{{ s.ShopName }}</td>
+  <td>{{ s.ContactNo }}</td>
+  <td>{{ s.city }}</td>     <!-- lowercase -->
+  <td>{{ s.email }}</td>    <!-- lowercase -->
+  <td>
+    <a href="/shops/edit/{{ s.ShopID }}">Edit</a> |
+    <a href="/shops/delete/{{ s.ShopID }}" onclick="return confirm('Delete this shop?')">Delete</a>
+  </td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/">Back</a>
+</body>
+</html>

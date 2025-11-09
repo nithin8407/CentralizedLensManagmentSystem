@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reports</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+  <h2>Shop Reports (Aggregates)</h2>
+
+  <table border="1">
+    <tr>
+      <th>Shop Name</th>
+      <th>Total Orders</th>
+      <th>Average Delivery Days</th>
+    </tr>
+    {% for r in reports %}
+    <tr>
+      <td>{{ r.ShopName }}</td>
+      <td>{{ r.TotalOrders }}</td>
+      <td>{{ r.AvgDeliveryDays }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <br>
+  <!-- 🔗 link to the nested-query page -->
+  <a href="/topshops">View Top 3 Shops (Nested Query + Aggregates)</a><br><br>
+  <a href="/">Back to Home</a>
+</body>
+</html>

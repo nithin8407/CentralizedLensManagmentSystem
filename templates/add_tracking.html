@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Tracking</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<h2>Add Order Tracking</h2>
+<form method="post" action="/tracking/add">
+    <label>Order ID:</label>
+    <select name="orderid" required>
+        {% for o in orders %}
+        <option value="{{ o.OrderID }}">{{ o.OrderID }}</option>
+        {% endfor %}
+    </select><br><br>
+    <label>Updated Date:</label> <input type="date" name="updateddate" required><br><br>
+    <label>Status:</label> <input type="text" name="status" required><br><br>
+    <label>Updated By:</label> <input type="text" name="updatedby" required><br><br>
+    <button type="submit">Add Tracking</button>
+</form>
+<a href="/tracking">Back</a>
+</body>
+</html>
